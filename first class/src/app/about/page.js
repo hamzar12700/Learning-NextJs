@@ -1,8 +1,16 @@
-import React from 'react'
+import React, { Suspense } from 'react'
+import ApiCards from '../components/ApiCards'
 
-const About = () => {
+const About =  async() => {
+const promise = fetch(`https://fakestoreapi.com/products`).then((res)=> res.json)
+  
   return (
-    <div>About</div>
+    <div>
+      <Suspense fallback={<div>Loading.....</div>}>
+
+        <ApiCards promise={promise} />
+      </Suspense>
+    </div>
   )
 }
 
